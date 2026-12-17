@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="connectly-api-url" content="">
+    <title>Connectly - Social Media</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="header-content">
+            <a href="#feedSection" id="brandLogoLink" class="brand-logo" aria-label="Connectly Home">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                        <defs>
+                            <linearGradient id="connectlyGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#4f46e5"/>
+                                <stop offset="100%" stop-color="#7c3aed"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="32" height="32" rx="9" fill="url(#connectlyGrad)"/>
+                        <circle cx="11" cy="12" r="3" fill="#ffffff"/>
+                        <circle cx="21" cy="11" r="2.5" fill="#c7d2fe"/>
+                        <circle cx="17" cy="21" r="3" fill="#ffffff"/>
+                        <path d="M13.5 13.5L15.8 18.5M18.8 12.8L17.6 18.2M13.8 11.7L18.5 11.2" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>Connectly</strong>
+                    <small>Connect. Share. Discover.</small>
+                </span>
+            </a>
+
+            <nav id="userStatusBar" class="user-status-bar" aria-label="Primary Navigation">
+                <button id="navFeedBtn" type="button" class="nav-btn active">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span>Feed</span>
+                </button>
+                <button id="navProfileBtn" type="button" class="nav-btn hidden">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>My Profile</span>
+                </button>
+                <button id="navDiscoverBtn" type="button" class="nav-btn">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span>Find Users</span>
+                </button>
+                <div id="notificationWrapper" class="notification-wrapper hidden">
+                    <button id="navNotificationsBtn" type="button" class="nav-btn notification-bell-btn" aria-label="Notifications" aria-expanded="false" aria-controls="notificationsDropdown">
+                        <svg class="bell-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span id="notificationUnreadBadge" class="notification-badge hidden">0</span>
+                    </button>
+                    <div id="notificationsDropdown" class="notifications-dropdown hidden" role="region" aria-label="Notifications">
+                        <div class="notifications-dropdown-header">
+                            <h3>Activity &amp; Notifications</h3>
+                            <button id="refreshNotificationsBtn" type="button" class="refresh-pill-btn">Refresh</button>
+                        </div>
+                        <div id="notificationsMessage" class="auth-message hidden" role="status" aria-live="polite"></div>
+                        <div id="notificationsList" class="notifications-list">
+                            <p class="notifications-empty">No notifications yet.</p>
+                        </div>
+                    </div>
+                </div>
+                <span id="loggedInUserLabel" class="user-badge hidden"></span>
+                <button id="showLoginNavBtn" type="button" class="nav-btn auth-nav-btn active">Login</button>
+                <button id="showRegisterNavBtn" type="button" class="nav-btn auth-nav-btn">Register</button>
+                <button id="logoutButton" type="button" class="nav-btn logout-btn hidden">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section id="authSection" class="auth-section">
+            <div class="auth-hero">
+                <div class="auth-hero-badge">Connectly Community</div>
+                <p class="auth-hero-subtitle">Share updates, follow creators, and stay in the loop.</p>
+            </div>
+
+            <div class="auth-tabs" role="tablist" aria-label="Authentication">
+                <button id="loginTabBtn" type="button" class="auth-tab active" role="tab" aria-selected="true">Login</button>
+                <button id="registerTabBtn" type="button" class="auth-tab" role="tab" aria-selected="false">Register</button>
+            </div>
+
+            <div id="authMessage" class="auth-message hidden" role="status" aria-live="polite"></div>
+
+            <form id="loginForm" class="auth-form" novalidate>
+                <h2>Welcome Back</h2>
+                <p class="form-subtitle">Sign in to continue to your Connectly feed.</p>
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input id="loginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                </div>
+                <button id="loginSubmitBtn" type="submit" class="primary-btn">Sign In</button>
+                <p class="auth-switch">
+                    Don't have an account?
+                    <button id="switchToRegisterBtn" type="button" class="link-btn">Create an account</button>
+                </p>
+            </form>
+
+            <form id="registerForm" class="auth-form hidden" novalidate>
+                <h2>Create Account</h2>
+                <p class="form-subtitle">Join Connectly in just a few seconds.</p>
+                <div class="form-group">
+                    <label for="registerUsername">Username</label>
+                    <input id="registerUsername" name="username" type="text" placeholder="Choose a username (3-50 chars)" minlength="3" maxlength="50" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input id="registerEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input id="registerPassword" name="password" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required>
+                </div>
+                <button id="registerSubmitBtn" type="submit" class="primary-btn">Create Account</button>
+                <p class="auth-switch">
+                    Already have an account?
+                    <button id="switchToLoginBtn" type="button" class="link-btn">Sign in here</button>
+                </p>
+            </form>
+        </section>
+
+        <section id="discoverSection" class="discover-section hidden">
+            <div class="section-heading">
+                <h2>Find People</h2>
+                <p class="section-subtitle">Discover Connectly members, explore profiles, and grow your network.</p>
+            </div>
+            <form id="userSearchForm" class="search-form" novalidate>
+                <input id="userSearchInput" type="search" placeholder="Search by username or email...">
+                <button id="userSearchBtn" type="submit" class="btn-primary-gradient">Search</button>
+                <button id="userSearchClearBtn" type="button" class="secondary-btn">All Users</button>
+            </form>
+            <div id="discoverMessage" class="auth-message hidden" role="status" aria-live="polite"></div>
+            <div id="userSearchResults" class="user-search-results">
+                <p class="empty-state">Search for Connectly users to view profiles and follow them.</p>
+            </div>
+        </section>
+
+        <section id="profileSection" class="profile-section hidden">
+            <div class="profile-cover-banner" aria-hidden="true"></div>
+            <div class="profile-inner">
+                <div id="profileMessage" class="auth-message hidden" role="status" aria-live="polite"></div>
+
+                <div class="profile-header">
+                    <div class="profile-avatar-wrap">
+                        <img id="profileImage" class="profile-avatar hidden" alt="Profile picture">
+                        <div id="profileAvatarFallback" class="profile-avatar-fallback" aria-hidden="true">U</div>
+                    </div>
+
+                    <div class="profile-details">
+                        <div class="profile-title-row">
+                            <div>
+                                <h2 id="profileUsername">User Profile</h2>
+                                <p id="profileEmail" class="profile-email"></p>
+                            </div>
+                            <div class="profile-actions">
+                                <button id="editBioToggleBtn" type="button" class="secondary-btn hidden">Edit Bio</button>
+                                <button id="followToggleBtn" type="button" class="follow-btn hidden">Follow</button>
+                                <button id="backToMyProfileBtn" type="button" class="secondary-btn hidden">My Profile</button>
+                            </div>
+                        </div>
+
+                        <p id="profileBio" class="profile-bio">No bio added yet.</p>
+
+                        <div class="profile-stats">
+                            <div class="stat-pill">
+                                <strong id="profileFollowerCount">0</strong>
+                                <span>Followers</span>
+                            </div>
+                            <div class="stat-pill">
+                                <strong id="profileFollowingCount">0</strong>
+                                <span>Following</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="editBioForm" class="edit-bio-form hidden" novalidate>
+                    <label for="bioInput">Edit Your Bio</label>
+                    <textarea id="bioInput" maxlength="500" placeholder="Tell others a little about yourself (up to 500 characters)..."></textarea>
+                    <div class="edit-bio-actions">
+                        <button id="saveBioBtn" type="submit" class="btn-primary-gradient">Save Bio</button>
+                        <button id="cancelBioBtn" type="button" class="secondary-btn">Cancel</button>
+                    </div>
+                </form>
+
+                <div class="profile-posts-block">
+                    <h3 id="profilePostsHeading">Posts</h3>
+                    <div id="profilePostsContainer" class="profile-posts-container">
+                        <p class="empty-state">No posts yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="postSection" class="post-section">
+            <div class="composer-header">
+                <h2>Create a Post</h2>
+                <span class="composer-tag">Share update</span>
+            </div>
+            <p id="postAuthHint" class="auth-hint hidden">Please login to share posts, like, or comment.</p>
+            <div id="postMessage" class="auth-message hidden" role="status" aria-live="polite"></div>
+
+            <textarea id="postContent" placeholder="What's on your mind? Share something with Connectly..."></textarea>
+
+            <div class="composer-footer">
+                <button id="postButton" type="button" class="btn-primary-gradient">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                    <span>Share Post</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="feedSection" class="feed-section">
+            <div class="section-heading">
+                <h2>News Feed</h2>
+                <p class="section-subtitle">Latest posts from across the Connectly community.</p>
+            </div>
+            <div id="postsContainer" class="posts-feed-list">
+                <p class="empty-state">Loading posts...</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="toastMessage" class="toast-message hidden" role="status" aria-live="polite"></div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
